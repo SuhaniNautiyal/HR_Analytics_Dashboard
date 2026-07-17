@@ -1,106 +1,218 @@
-# HR-ANALYTIC-DASHBOARD
-HR-Analytics Dashboard using SQL Server and Power BI
+# HR Analytics Dashboard
 
+An end-to-end HR analytics project built using **SQL Server** and **Power BI** to analyze employee attrition, workforce demographics, compensation, and job satisfaction. The project demonstrates data cleaning, validation, SQL-based data transformation, reusable reporting views, and interactive dashboard development for HR decision-making.
 
-I build this project to practice SQl amd Power BI together.
+---
 
-**what i Did**
+## Project Overview
 
+Employee attrition has a direct impact on organizational performance and recruitment costs. This project analyzes HR data to identify factors influencing employee turnover and provides actionable insights through an interactive Power BI dashboard.
 
-i took an HR dataset with 1470 employees record and tried to find out why people leave the company.
-Firstly I loaded the data into SQL Server.then i wrote the query to clean and organize it.
-After that i connected powwer BI and build a DAshboard with charts and filters.
+The workflow includes:
 
-**TOOLS USED**
+- Database creation in SQL Server
+- Data import and validation
+- Data cleaning and duplicate removal
+- SQL view creation for reporting
+- Power BI dashboard development
+- Business insight generation
 
-SQL Server Express
-SSMS
-Power BI
+---
 
+## Dataset
 
-**DATASET**
+- **Source:** IBM HR Analytics Employee Attrition Dataset (Kaggle)
+- **Records:** 1,470 Employees
+- **Attributes:** 38 Columns
 
-HR Analytics dataset from kaggle. 1470 rows and 38 columns - age,salary,job role, department, years at company, job satisfication and more.
+The dataset includes:
 
+- Employee Demographics
+- Department
+- Job Role
+- Monthly Income
+- Attrition Status
+- Education
+- Job Satisfaction
+- Work-Life Balance
+- Years at Company
+- Performance Rating
+- Business Travel
+- Overtime
+- and other HR-related attributes.
 
-**Files in This Repo**
+---
 
-                                                                      
-create table.sql                                                 Table structure with all column names and data types
+## Project Workflow
 
+### 1. Database Design
 
-Remove_duplicates.sql                                            Removes 10 duplicate rows that came in after import
+- Created an HR Analytics database in SQL Server.
+- Designed the employee table with appropriate data types and constraints.
+- Imported HR employee data into SQL Server.
 
+---
 
-views.sql                                                        8 SQL views that Power BI connects to
+### 2. Data Cleaning
 
+Performed data quality checks by:
 
-validation.sql                                              Queries I ran to verify all numbers before building the dashboard
+- Removing duplicate employee records using CTEs and `ROW_NUMBER()`
+- Validating imported data
+- Verifying missing values
+- Checking department consistency
+- Validating attrition values
 
+---
 
+### 3. SQL Data Preparation
 
+Created reusable SQL Views for Power BI including:
 
-**Key Findings**
+- Employee Master View
+- KPI Summary
+- Attrition by Gender
+- Attrition by Education
+- Attrition by Age Group
+- Attrition by Salary
+- Attrition by Years at Company
+- Attrition by Job Role
+- Job Role vs Job Satisfaction
 
+These views act as the reporting layer for the dashboard.
 
+---
 
-Sales department has the highest attrition at 20.6%
+## Dashboard Features
 
-163 out of 237 employees who left were earning below 5K per month
+The Power BI dashboard provides interactive analysis of:
 
-Age group 26 to 35 had the most attrition with 116 employees
+### Workforce Overview
 
-Year 1 is the most critical — 59 employees left in their first year
+- Total Employees
+- Attrition Count
+- Attrition Rate
+- Average Age
+- Average Salary
+- Average Years at Company
 
-Laboratory Technician role had the highest attrition with 62 employees
+### Attrition Analysis
 
-**Problems I Ran Into**
+- Department-wise Attrition
+- Job Role Analysis
+- Salary Slab Analysis
+- Education Field Analysis
+- Age Group Analysis
+- Years at Company Analysis
+- Gender-wise Attrition
 
+### Interactive Filtering
 
+Users can filter dashboard insights by department and other available dimensions to explore workforce trends.
 
-**Wrong data after first import**
+---
 
-Two things went wrong the first time I imported the CSV.
+## Key Business Insights
 
-The Attrition column stored 1 and 0 instead of Yes and No. The import wizard auto-detected it as boolean type. I went into the Modify Columns screen and manually changed it to text type (nvarchar).
+The analysis revealed several workforce trends:
 
-Also 1480 rows came in instead of 1470 because there was no primary key set. Duplicate records got inserted. I fixed this by writing a CTE query with ROW_NUMBER to find and delete the extra rows.
+- Sales department recorded the highest employee attrition.
+- Employees earning less than ₹5K per month experienced the highest turnover.
+- Employees aged 26–35 represented the largest attrition group.
+- Most resignations occurred during the first year of employment.
+- Laboratory Technicians showed the highest attrition among all job roles.
 
-**DAX measure returning wrong value**
+These insights can support HR teams in improving employee retention strategies, compensation planning, and workforce management.
 
+---
 
-My Attrition Count measure was returning 1470 instead of 237 after connecting Power BI. I found that the Attrition column values had trailing spaces so the filter was not matching. Adding TRIM() in the DAX formula fixed it.
+## SQL Concepts Used
 
+- CREATE DATABASE
+- CREATE TABLE
+- Data Import
+- Common Table Expressions (CTEs)
+- ROW_NUMBER()
+- CASE Statements
+- Aggregate Functions
+- GROUPING SETS
+- Views
+- Data Validation Queries
+- ISNULL()
 
-**SQL Concepts Used**
+---
 
+## Power BI Concepts
 
-CREATE TABLE with explicit data types
-CTE (Common Table Expression)
-ROW_NUMBER() with PARTITION BY
-GROUPING SETS
-CASE WHEN
-Views
-Aggregate functions (COUNT, SUM, AVG, ROUND)
-ISNULL
+- Data Modeling
+- SQL Views as Data Source
+- KPI Cards
+- Bar Charts
+- Column Charts
+- Donut Charts
+- Matrix Visuals
+- Interactive Filters
+- DAX Measures
 
+---
 
-**DAX Measures**
+## DAX Measures
 
+Examples include:
 
-Total Employees = COUNTROWS(vw_HR_Employees)
+- Total Employees
+- Attrition Count
+- Attrition Rate
+- Average Age
+- Average Salary
+- Average Years at Company
 
-Attrition Count = CALCULATE([Total Employees], TRIM(vw_HR_Employees[Attrition]) = "Yes")
+---
 
-Attrition Rate = DIVIDE([Attrition Count], [Total Employees])
+## Tech Stack
 
-Avg Age = AVERAGE(vw_HR_Employees[Age])
+- SQL Server
+- SQL Server Management Studio (SSMS)
+- SQL
+- Power BI
+- DAX
+- Git
+- GitHub
 
-Avg Salary K = DIVIDE(AVERAGE(vw_HR_Employees[MonthlyIncome]), 1000)
+---
 
-Avg Years = AVERAGE(vw_HR_Employees[YearsAtCompany])
+## Repository Structure
 
+```
+HR-Analytics-Dashboard/
+│
+├── create table.sql
+├── remove_duplicates.sql
+├── validation.sql
+├── views.sql
+├── Dashboard.pbix
+├── README.md
+└── Dataset/
+```
 
-**WHAT I LEARNED**
+---
 
-This project taught me that getting the data right matter more than making the dashboard look good. Most of the time i spent here was not on building charts, it was on fixing import issues and validation numbers before trusting them. That's a habbit i want to carry into any real data project going forward.
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Designing relational databases
+- Cleaning and validating real-world datasets
+- Writing reusable SQL queries and views
+- Preparing datasets for BI reporting
+- Building interactive Power BI dashboards
+- Extracting business insights from HR data
+- Applying SQL and Power BI together in an end-to-end analytics workflow
+
+---
+
+## Author
+
+**Suhani Nautiyal**
+
+GitHub: https://github.com/SuhaniNautiyal
